@@ -14,6 +14,13 @@
       ];
 
       forAllSystems = nixpkgs.lib.genAttrs systems;
+      evaluated = nixpkgs.lib.evalModules {
+        modules = [
+          ./modules/options.nix
+          ./modules/base.nix
+          ./modules/server.nix
+        ];
+      };
     in
     {
       devShells = forAllSystems (
@@ -39,5 +46,6 @@
           };
         }
       );
+      lab = evaluated.config;
     };
 }
