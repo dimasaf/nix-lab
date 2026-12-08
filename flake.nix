@@ -25,7 +25,7 @@
         {
           default = pkgs.mkShell {
             packages = with pkgs; [
-              jdk17
+              jdk21
               maven
               git
               jq
@@ -34,7 +34,7 @@
             ];
 
             shellHook = ''
-              echo "Backend Lab — Java 17"
+              echo "Backend Lab — Java 21"
             '';
           };
         }
