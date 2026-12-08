@@ -28,6 +28,9 @@
               jdk17
               maven
               git
+              jq
+              curl
+              ripgrep
             ];
 
             shellHook = ''
